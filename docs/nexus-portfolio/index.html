@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><meta name="description" content="NEXUS PORTFOLIO — simulador educacional de investimentos americanos.">
+<title>NEXUS PORTFOLIO — Simulador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css"></head><body>
+<div class="shell"><aside class="sidebar">
+<a class="brand" href="../"><span class="brand-mark">N</span><span>NEXUS<small>PORTFOLIO</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<a class="nav active" href="#overview">▦ <span>Visão geral</span></a><a class="nav" href="#holdings">◫ <span>Minha carteira</span></a><a class="nav" href="#markets">⌁ <span>Mercado</span></a><a class="nav" href="#activity">↗ <span>Operações</span></a>
+<div class="sidebar-bottom"><div class="sim-badge"><span></span> CONTA SIMULADA</div><p>Ambiente educacional.<br>Sem dinheiro real.</p></div>
+</aside><main class="main" id="overview">
+<header class="topbar"><div><div class="eyebrow">MERCADO AMERICANO · PAPER TRADING</div><h1>Visão geral</h1></div>
+<div class="top-actions"><div class="market-state"><i id="marketDot"></i><span id="connectionText">Sem conexão</span></div><button class="outline-btn" id="apiKeyBtn">Conectar cotações</button><div class="avatar">NP</div></div></header>
+<section class="notice"><b>SIMULADOR:</b> cotações via Twelve Data quando sua chave e seu plano permitem. Saldo, compras e vendas são fictícios. A chave digitada fica somente na sessão deste navegador e não é enviada ao GitHub.</section>
+<section class="hero-grid">
+<article class="panel balance-panel"><div class="panel-head"><span class="muted">PATRIMÔNIO SIMULADO</span><span class="pill">USD · DEMO</span></div>
+<div class="big-value" id="totalValue">$1,000.00</div><div class="balance-sub"><span class="positive" id="totalChange">+$0.00 (0.00%)</span><span class="muted">resultado total simulado</span></div>
+<div class="chart-wrap"><canvas id="portfolioChart"></canvas><div class="chart-empty" id="chartEmpty">O histórico aparece conforme você faz operações simuladas.</div></div>
+<div class="chart-foot"><span>EVOLUÇÃO DA CONTA</span><span>Histórico local</span></div></article>
+<article class="panel stats-panel"><div class="panel-head"><span class="muted">RESUMO DA CONTA</span><span class="tiny-icon">✳</span></div>
+<div class="stat"><span>Saldo disponível</span><b id="cashValue">$1,000.00</b></div><div class="stat"><span>Valor investido</span><b id="investedValue">$0.00</b></div>
+<div class="stat"><span>Valor atual da carteira</span><b id="holdingsValue">$0.00</b></div><div class="stat"><span>Lucro / prejuízo não realizado</span><b id="profitValue">$0.00</b></div>
+<div class="divider"></div><button class="primary-btn" id="addFunds">＋ Adicionar saldo fictício</button><p class="hint">Saldo inicial: US$ 1.000,00. Os dados ficam salvos neste navegador.</p></article></section>
+<section class="section" id="holdings"><div class="section-title"><div><div class="eyebrow">SEU CAPITAL</div><h2>Minha carteira</h2></div><button class="text-btn" id="resetBtn">Reiniciar carteira ↺</button></div>
+<div class="panel table-panel"><div class="table-head"><span>ATIVO</span><span>ÚLTIMO PREÇO</span><span>QUANTIDADE</span><span>VALOR</span><span>RESULTADO</span><span></span></div><div id="holdingsRows" class="empty-row">Você ainda não possui ativos. Conecte as cotações e escolha um ativo no mercado.</div></div></section>
+<section class="section" id="markets"><div class="section-title"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Mercado americano</h2></div><span class="live-label"><i></i> <span id="feedLabel">AGUARDANDO COTAÇÕES</span></span></div><div class="market-grid" id="marketGrid"></div></section>
+<section class="section" id="activity"><div class="section-title"><div><div class="eyebrow">REGISTRO</div><h2>Últimas operações</h2></div></div><div class="panel activity-panel" id="activityRows"><div class="empty-row">Suas compras e vendas simuladas aparecerão aqui.</div></div></section>
+<footer>NEXUS PORTFOLIO <span>·</span> NÃO É CORRETORA · COTAÇÕES SUJEITAS AO PLANO E À DISPONIBILIDADE DO PROVEDOR.</footer>
+</main></div><div class="toast" id="toast"></div><script src="./app.js"></script></body></html>
