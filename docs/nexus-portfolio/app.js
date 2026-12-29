@@ -107,7 +107,7 @@ function drawChart(){
  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
  const hist=portfolio.history;$('chartEmpty').style.display=hist.length>1?'none':'block';if(hist.length<2)return;
  const values=hist.map(x=>x.value);const min=Math.min.apply(null,values);const max=Math.max.apply(null,values);const range=max-min||1;
- const points=values.map((v,i)=>({x:i/(values.length-1)*w,y:h-8-(v-min)/range*(h-20)});
+ const points=values.map((v,i)=>({x:i/(values.length-1)*w,y:h-8-(v-min)/range*(h-20)}));
  ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#42d9a6';ctx.lineWidth=2;ctx.stroke();
  ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#39d6a033');grad.addColorStop(1,'#39d6a000');ctx.fillStyle=grad;ctx.fill();
 }
